@@ -42,10 +42,10 @@ jobs:
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v4.0.1
         with:
-          terraform_version: v1.17.2
+          terraform_version: v1.17.3
 
       - name: Setup AWS Credentials for Infrastructure
-        uses: aws-actions/configure-aws-credentials@v6.3.0
+        uses: aws-actions/configure-aws-credentials@v6.3.2
         with:
           aws-region: eu-central-1
           role-to-assume: arn:aws:iam::956243129466:role/github-deployer
@@ -60,7 +60,7 @@ jobs:
           echo "api-gateway-url=$(terraform output -raw api_gateway_url)" >> $GITHUB_OUTPUT
 
       - name: Setup AWS Credentials for Integration Tests
-        uses: aws-actions/configure-aws-credentials@v6.3.0
+        uses: aws-actions/configure-aws-credentials@v6.3.2
         with:
           aws-region: eu-central-1
           role-to-assume: ${{ steps.apply-infrastructure.outputs.integration-test-role-arn }}
@@ -71,7 +71,7 @@ jobs:
           mvn -B -ntp clean install failsafe:integration-test failsafe:verify -DapiGatewayUrl=${{ steps.apply-infrastructure.outputs.api-gateway-url }}
 
       - name: Setup AWS Credentials for Infrastructure
-        uses: aws-actions/configure-aws-credentials@v6.3.0
+        uses: aws-actions/configure-aws-credentials@v6.3.2
         if: always()
         with:
           aws-region: eu-central-1
