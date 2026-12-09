@@ -61,7 +61,7 @@
         <kotlin.version>2.5.0</kotlin.version>
         <java.version>17</java.version>
 
-        <awssdk-v2.version>2.60.0</awssdk-v2.version>
+        <awssdk-v2.version>2.60.2</awssdk-v2.version>
         <feign.version>13.19</feign.version>
         <assertj.version>3.27.7</assertj.version>
         <wiremock.version>3.13.2</wiremock.version>
@@ -69,7 +69,7 @@
         <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
         <maven-failsafe-plugin.version>3.6.1</maven-failsafe-plugin.version>
         <maven-source-plugin.version>3.4.0</maven-source-plugin.version>
-        <dokka-maven-plugin.version>2.3.0</dokka-maven-plugin.version>
+        <dokka-maven-plugin.version>2.3.1</dokka-maven-plugin.version>
         <maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
         <central-publishing-maven-plugin.version>0.12.0</central-publishing-maven-plugin.version>
     </properties>
