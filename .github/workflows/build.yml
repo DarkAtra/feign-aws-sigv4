@@ -45,7 +45,7 @@ jobs:
           terraform_version: v1.17.3
 
       - name: Setup AWS Credentials for Infrastructure
-        uses: aws-actions/configure-aws-credentials@v6.3.2
+        uses: aws-actions/configure-aws-credentials@v6.3.3
         with:
           aws-region: eu-central-1
           role-to-assume: arn:aws:iam::956243129466:role/github-deployer
@@ -60,7 +60,7 @@ jobs:
           echo "api-gateway-url=$(terraform output -raw api_gateway_url)" >> $GITHUB_OUTPUT
 
       - name: Setup AWS Credentials for Integration Tests
-        uses: aws-actions/configure-aws-credentials@v6.3.2
+        uses: aws-actions/configure-aws-credentials@v6.3.3
         with:
           aws-region: eu-central-1
           role-to-assume: ${{ steps.apply-infrastructure.outputs.integration-test-role-arn }}
@@ -71,7 +71,7 @@ jobs:
           mvn -B -ntp clean install failsafe:integration-test failsafe:verify -DapiGatewayUrl=${{ steps.apply-infrastructure.outputs.api-gateway-url }}
 
       - name: Setup AWS Credentials for Infrastructure
-        uses: aws-actions/configure-aws-credentials@v6.3.2
+        uses: aws-actions/configure-aws-credentials@v6.3.3
         if: always()
         with:
           aws-region: eu-central-1
@@ -108,7 +108,7 @@ jobs:
           cache: 'maven'
 
       - name: Import GPG key
-        uses: crazy-max/ghaction-import-gpg@v7.0.0
+        uses: crazy-max/ghaction-import-gpg@v7.1.0
         if: needs.verify.outputs.tests-outcome == 'success'
         with:
           gpg_private_key: ${{ secrets.OSSRH_GPG_SECRET_KEY }}
@@ -146,7 +146,7 @@ jobs:
           server-password: MAVEN_PASSWORD
 
       - name: Import GPG Key
-        uses: crazy-max/ghaction-import-gpg@v7.0.0
+        uses: crazy-max/ghaction-import-gpg@v7.1.0
         with:
           gpg_private_key: ${{ secrets.OSSRH_GPG_SECRET_KEY }}
           passphrase: ${{ secrets.OSSRH_GPG_SECRET_KEY_PASSWORD }}
